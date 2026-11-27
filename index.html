@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A free times tables speed practice demo with quick multiplication questions and instant scoring.">
+  <title>Times Tables Speed Challenge | HitTheButton.io</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#090d18;color:#f5f7ff;font-family:Arial,sans-serif}.game{width:min(620px,100%);padding:28px;background:#141a2b;border:1px solid #303a58;border-radius:12px;box-shadow:0 24px 70px #0008;text-align:center}.tag{color:#66ddff;font-size:12px;font-weight:800;letter-spacing:1px}.game h1{font-size:clamp(28px,7vw,44px);margin:10px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}.stats div{padding:12px;background:#20283e;border-radius:8px}.stats strong{display:block;font-size:22px}.question{font-size:44px;font-weight:800;margin:24px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answers button,#start{min-height:54px;border:0;border-radius:8px;background:#5367ff;color:#fff;font-size:20px;font-weight:800;cursor:pointer}.answers button:hover,#start:hover{background:#6f7fff}#message{min-height:26px;color:#bfc8df}.full{display:inline-block;margin-top:22px;color:#6ce0ff;font-weight:800}.note{font-size:14px;color:#aeb8d1}@media(max-width:460px){.game{padding:20px}.question{font-size:36px}}
+  </style>
+</head>
+<body>
+  <main class="game">
+    <p class="tag">FREE MATH PRACTICE</p>
+    <h1>Times Tables Speed Challenge</h1>
+    <p>Answer as many multiplication questions as you can in 30 seconds.</p>
+    <section class="stats" aria-label="Game statistics">
+      <div><strong id="score">0</strong>Score</div>
+      <div><strong id="time">30</strong>Seconds</div>
+      <div><strong id="streak">0</strong>Streak</div>
+    </section>
+    <div class="question" id="question">Ready?</div>
+    <div class="answers" id="answers"></div>
+    <button id="start" type="button">Start Challenge</button>
+    <p id="message" aria-live="polite"></p>
+    <a class="full" href="https://hitthebutton.io/times-tables-speed-challenge/" target="_blank" rel="noopener">Play the full browser game on HitTheButton.io</a>
+    <p class="note">No download or account is required.</p>
+  </main>
+  <script>
+    const q=document.querySelector('#question'),answers=document.querySelector('#answers'),start=document.querySelector('#start'),scoreEl=document.querySelector('#score'),timeEl=document.querySelector('#time'),streakEl=document.querySelector('#streak'),message=document.querySelector('#message');let score=0,streak=0,time=30,correct=0,timer=null,playing=false;function shuffle(a){return a.sort(()=>Math.random()-.5)}function next(){const a=2+Math.floor(Math.random()*11),b=2+Math.floor(Math.random()*11);correct=a*b;q.textContent=`${a} × ${b} = ?`;const values=new Set([correct]);while(values.size<4){values.add(Math.max(1,correct+Math.floor(Math.random()*17)-8))}answers.innerHTML='';shuffle([...values]).forEach(value=>{const button=document.createElement('button');button.type='button';button.textContent=value;button.addEventListener('click',()=>pick(value));answers.append(button)})}function pick(value){if(!playing)return;if(value===correct){score++;streak++;message.textContent='Correct!';}else{streak=0;message.textContent=`Not quite. The answer was ${correct}.`;}scoreEl.textContent=score;streakEl.textContent=streak;next()}function begin(){clearInterval(timer);score=0;streak=0;time=30;playing=true;scoreEl.textContent=0;streakEl.textContent=0;timeEl.textContent=30;start.hidden=true;message.textContent='Go!';next();timer=setInterval(()=>{time--;timeEl.textContent=time;if(time<=0){clearInterval(timer);playing=false;q.textContent=`Final score: ${score}`;answers.innerHTML='';start.hidden=false;start.textContent='Play Again';message.textContent='Try the full challenge for more modes and practice.'}},1000)}start.addEventListener('click',begin);
+  </script>
+</body>
+</html>
